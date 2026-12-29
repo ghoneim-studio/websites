@@ -720,11 +720,15 @@ footer{border-top:1px solid var(--line2);padding:40px 0 112px;color:var(--faint)
         <div class="side">
           <span class="sec-tag" data-t="ctTag">ابدأ الآن</span>
           <h2 data-t="ctH">جاهز لموقع يليق باسمك؟</h2>
-          <p data-t="ctP">املأ النموذج وسأجهّز لك رسالة واتساب جاهزة للإرسال بتفاصيل مشروعك. ردّي الأول يتضمن الأسئلة اللازمة وعرضاً مكتوباً بالنطاق والسعر والمدة.</p>
+          <p data-t="ctP">املأ النموذج واضغط إرسال، وستصلني رسالتك على واتساب مباشرة بتفاصيل مشروعك. ردّي الأول يتضمن الأسئلة اللازمة وعرضاً مكتوباً بالنطاق والسعر والمدة.</p>
           <ul>
             <li data-t="ct1">رد سريع ومحترم في أوقات العمل</li>
             <li data-t="ct2">عرض مكتوب قبل أي التزام</li>
           </ul>
+          <div class="form-btns" style="margin-top:18px">
+            <a class="btn btn-gold" href="https://wa.me/201228443438" target="_blank" rel="noopener"><span data-t="waBtn">واتساب</span> <bdi dir="ltr">+20 122 844 3438</bdi></a>
+            <a class="btn btn-ghost" href="tel:+201555800063"><span data-t="callBtn">اتصال</span> <bdi dir="ltr">+20 155 580 0063</bdi></a>
+          </div>
         </div>
         <form id="leadForm" novalidate>
           <div class="frow">
@@ -758,9 +762,9 @@ footer{border-top:1px solid var(--line2);padding:40px 0 112px;color:var(--faint)
             <textarea id="fMsg" data-t-ph="fMsgPh" placeholder="مثال: حجوزات واتساب أكثر، وعرض أسعار الزراعة والتقويم بوضوح…"></textarea>
           </label>
           <div class="form-btns">
-            <button type="submit" class="btn btn-gold" data-t="formBtn">جهّز رسالة واتساب</button>
+            <button type="submit" class="btn btn-gold" data-t="formBtn">أرسل عبر واتساب</button>
             <button type="button" class="btn btn-ghost" id="copyBtn" hidden data-t="copyBtn">نسخ الرسالة</button>
-            <span class="copied" id="copied" hidden data-t="copied">تم النسخ ✓ الصقها في واتساب وأرسلها</span>
+            <span class="copied" id="copied" hidden data-t="copied">تم النسخ ✓</span>
           </div>
           <div class="msg-out" id="msgOut" aria-live="polite"></div>
         </form>
@@ -901,8 +905,8 @@ var EN = {
   q7:"Do you work with sectors beyond clinics?",
   a7:"Yes: restaurants and cafés, brands and stores, and professional services. The samples here cover three sectors, and I design your identity around your own sector.",
   ctTag:"Start now", ctH:"Ready for a website worthy of your name?",
-  ctP:"Fill in the form and I'll prepare a WhatsApp message with your project details, ready to send. My first reply includes the questions I need and a written offer with scope, price, and timeline.",
-  ct1:"Fast, respectful replies during working hours", ct2:"A written offer before any commitment",
+  ctP:"Fill in the form and press send — your message reaches me on WhatsApp directly with your project details. My first reply includes the questions I need and a written offer with scope, price, and timeline.",
+  ct1:"Fast, respectful replies during working hours", ct2:"A written offer before any commitment", waBtn:"WhatsApp", callBtn:"Call",
   fNameL:"Your name or business name", fNamePh:"e.g. Smile Clinic",
   fCityL:"City & country", fCityPh:"e.g. Riyadh, Saudi Arabia",
   fTypeL:"Business type", type1:"Dental clinic", type2:"Beauty / dermatology clinic", type3:"Restaurant / café", type4:"Brand / store", type5:"Other business",
@@ -911,8 +915,8 @@ var EN = {
   pkgOpt4:"Not sure yet — I need advice",
   fMsgL:"What's the most important thing you want from your website?",
   fMsgPh:"e.g. More WhatsApp bookings, with implant and orthodontics prices shown clearly…",
-  formBtn:"Prepare WhatsApp message", copyBtn:"Copy message",
-  copied:"Copied ✓ Paste it into WhatsApp and send",
+  formBtn:"Send via WhatsApp", copyBtn:"Copy message",
+  copied:"Copied ✓",
   foot1:"Website design & build for clinics and businesses in the Gulf",
   foot2:"The samples shown are design concepts demonstrating the standard, not previous clients' websites.",
   stickyCta:"Start your site — preview before final payment"
@@ -1015,7 +1019,8 @@ function buildMessage(scroll){
 }
 form.addEventListener('submit', function(ev){
   ev.preventDefault();
-  buildMessage(true);
+  buildMessage(false);
+  window.open('https://wa.me/201228443438?text=' + encodeURIComponent(out.textContent), '_blank');
 });
 copyBtn.addEventListener('click', function(){
   var text = out.textContent;
